@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our flexible meal plans tailored for every child's dietary needs.">
+    <title>Meal Plans - Healthy Bites</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z'/><path d='M10 2c1 .5 2 2 2 5'/></svg>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .plan-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .plan-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .plan-content {
+            padding: 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 16px rgba(76, 175, 80, 0.3);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li svg {
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                    <path d="M10 2c1 .5 2 2 2 5" />
+                </svg>
+                Healthy Bites
+            </a>
+
+
+
+            <button class="hamburger-menu-btn" id="mainNavToggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="nav-collapse-wrapper">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home-2.html" class="nav-link">Home 2</a>
+                    <a href="meal-plans.html" class="nav-link active">Meal Plans</a>
+                    <a href="daily-menu.html" class="nav-link">Daily Menu</a>
+                    <a href="nutrition.html" class="nav-link">Nutrition</a>
+                    <a href="subscriptions.html" class="nav-link">Subscriptions</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div class="nav-item-dropdown desktop-dashboard-dropdown">
+                <a href="#" class="nav-link">Dashboard ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-dashboard.html">Admin</a>
+                    <a href="parent-dashboard.html">Parents</a>
+                    <a href="staff-dashboard.html">Staff</a>
+                </div>
+            </div>
+            <a href="admin-dashboard.html" class="nav-link mobile-dashboard-link">Admin Dashboard</a>
+            <a href="parent-dashboard.html" class="nav-link mobile-dashboard-link">Parents Dashboard</a>
+            <a href="staff-dashboard.html" class="nav-link mobile-dashboard-link">Staff Dashboard</a>
+
+                </div>
+
+                <div class="nav-actions">
+                    <a href="#" id="darkModeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" id="rtlToggle" class="icon-btn" aria-label="Toggle RTL">
+                        <span style="font-size: 14px; font-weight: 600;">RTL</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero (Matching Contact Page) -->
+    <header class="hero" style="padding: 250px 0 200px; position: relative; overflow: hidden; color: white;">
+        <div
+            style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('assets/images/meal-hero.jpg') center/cover; z-index: -1;">
+        </div>
+        <div class="container text-center animate-on-scroll">
+            <h1 style="font-size: 64px; margin-bottom: 24px; color: white;">A Plan For Every Palate</h1>
+            <p style="font-size: 20px; max-width: 600px; margin: 0 auto; color: white; line-height: 1.6;">From
+                adventurous eaters to specific dietary needs.<br>Discover a meal profile that works for your child.</p>
+        </div>
+    </header>
+
+    <!-- Section 2: Dietary Plan Profiles -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="text-center animate-on-scroll" style="margin-bottom: 64px;">
+                <h2 style="font-size: 40px; margin-bottom: 16px;">Our Dietary Profiles</h2>
+                <p style="font-size: 18px; max-width: 600px; margin: 0 auto; color: var(--text-secondary);">Select a
+                    base profile to start, and customize it anytime.</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Classic Profile -->
+                <div class="plan-card animate-on-scroll">
+                    <img src="assets/images/diet1.jpg" alt="Classic Plan" class="plan-img">
+                    <div class="plan-content">
+                        <div
+                            style="color: var(--color-primary); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; margin-bottom: 8px;">
+                            The Classic</div>
+                        <h3 style="font-size: 28px; margin-bottom: 16px;">Balanced & Familiar</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; flex: 1;">
+                            Kid-friendly favorites elevated with organic ingredients. Think healthier versions of
+                            chicken tenders, pasta, and wraps, all packed with hidden vegetables.</p>
+                        <ul class="feature-list">
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Organic chicken & turkey</li>
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Whole grain pastas</li>
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> 100% Nut-Free</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Vegetarian Profile -->
+                <div class="plan-card animate-on-scroll" style="animation-delay: 0.1s;">
+                    <img src="assets/images/diet2.jpg" alt="Vegetarian Plan" class="plan-img">
+                    <div class="plan-content">
+                        <div
+                            style="color: var(--color-secondary); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; margin-bottom: 8px;">
+                            The Plant-Based</div>
+                        <h3 style="font-size: 28px; margin-bottom: 16px;">Vibrant Vegetarian</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; flex: 1;">A
+                            completely meat-free menu focusing on high-quality plant proteins, complex carbs, and a
+                            rainbow of fresh seasonal produce.</p>
+                        <ul class="feature-list">
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Tofu, lentils, & beans</li>
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> High iron & B-vitamins</li>
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> 100% Meat-Free</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Allergy Profile -->
+                <div class="plan-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <img src="assets/images/diet3.jpg" alt="Allergy Safe Plan" class="plan-img">
+                    <div class="plan-content">
+                        <div
+                            style="color: var(--color-accent); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; margin-bottom: 8px;">
+                            The Allergy-Safe</div>
+                        <h3 style="font-size: 28px; margin-bottom: 16px;">Strictly Free-From</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; flex: 1;">
+                            Designed for sensitive tummies. Free from gluten, dairy, and eggs, prepared in isolated
+                            zones to prevent cross-contamination.</p>
+                        <ul class="feature-list">
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Gluten-Free options</li>
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Dairy-Free options</li>
+                            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg> Egg-Free options</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: How It Works -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="text-center animate-on-scroll" style="font-size: 40px; margin-bottom: 64px;">How It Works</h2>
+
+            <div class="grid-3 position-relative">
+                <div class="step-card animate-on-scroll">
+                    <div class="step-circle">1</div>
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Choose a Base Plan</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Select the dietary profile that best fits
+                        your child's general eating habits and nutritional needs.</p>
+                </div>
+
+                <div class="step-card animate-on-scroll" style="animation-delay: 0.1s;">
+                    <div class="step-circle">2</div>
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Customize Weekly</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Use the Parent Dashboard to swap out
+                        specific meals, add sides, or handle picky eating days.</p>
+                </div>
+
+                <div class="step-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <div class="step-circle">3</div>
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Delivered to School</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">We deliver hot, fresh, and labeled meals
+                        directly to your child's school canteen right before lunch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Flexibility (Image + Text) -->
+    <section class="section" style="background: white;">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="animate-on-scroll">
+                <h2 style="font-size: 40px; margin-bottom: 24px;">Total Flexibility</h2>
+                <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 32px;">We know
+                    that kids' tastes change, and life gets unpredictable. Our meal plans are designed to bend around
+                    your family's schedule.</p>
+
+                <ul class="feature-list" style="margin-bottom: 32px;">
+                    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg> <span style="font-size: 16px;">Mix and match meat and vegetarian days</span></li>
+                    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg> <span style="font-size: 16px;">Pause deliveries for sick days or vacations</span></li>
+                    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg> <span style="font-size: 16px;">Adjust portion sizes as they grow</span></li>
+                </ul>
+
+                <a href="subscriptions.html" class="btn btn-primary">View Pricing</a>
+            </div>
+
+            <div class="animate-on-scroll" style="position: relative;">
+                <img src="assets/images/kid-taste.jpg" alt="Happy child eating lunch"
+                    style="border-radius: 32px; box-shadow: var(--shadow-hover); position: relative; z-index: 1; width: 100%; height: auto;">
+                <div
+                    style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; background: var(--color-highlight); border-radius: 50%; filter: blur(60px); opacity: 0.3; z-index: 0;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: CTA / Footer -->
+    <section class="section" style="background: #111; color: white; padding-bottom: 40px;">
+
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html"
+                    style="font-size: 24px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                        <path d="M10 2c1 .5 2 2 2 5" />
+                    </svg>
+                    Healthy Bites
+                </a>
+                <p style="color: #888; margin-bottom: 24px;">Premium school meals redefining the way children eat.
+                    Trustworthy, nutritious, and perfectly portioned.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Explore</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="meal-plans.html" style="color: #888;">Meal Plans</a></li>
+                    <li><a href="daily-menu.html" style="color: #888;">Daily Menu</a></li>
+                    <li><a href="nutrition.html" style="color: #888;">Nutrition</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="about.html" style="color: #888;">About Us</a></li>
+                    <li><a href="contact.html" style="color: #888;">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: #888;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: #888;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #333; padding-top: 40px; text-align: center; color: #888;">
+            <p>&copy; 2026 Healthy Bites. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - Healthy Bites</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z'/><path d='M10 2c1 .5 2 2 2 5'/></svg>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        /* Dashboard Specific Styles */
+        .dashboard-layout {
+            display: block;
+            min-height: 100vh;
+            background: var(--bg-secondary);
+        }
+        .sidebar {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 32px 24px;
+            position: fixed;
+            width: 280px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .main-content {
+            margin-left: 280px;
+            padding: 40px;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 40px;
+        }
+        .sidebar-link {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(76,175,80,0.1);
+            color: var(--color-primary);
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            padding: 24px;
+        }
+        .stat-card h4 {
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .progress-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(var(--color-primary) 75%, #e0e0e0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .progress-inner {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sidebar-hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--text-primary); padding: 8px; }
+        .sidebar-header-mobile { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+            .main-content { margin-left: 0; padding: 24px; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border-color); padding: 16px 24px; display: flex; flex-direction: column; }
+            .sidebar-hamburger { display: block; }
+            .sidebar-nav { display: none; flex-direction: column; width: 100%; margin-top: 16px; gap: 12px; }
+            .sidebar-footer { display: none; width: 100%; margin-top: 24px; }
+            .sidebar.show .sidebar-nav { display: flex; }
+            .sidebar.show .sidebar-footer { display: block; }
+            .sidebar-link { white-space: normal; }
+            .weekly-menu-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .calendar-grid { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .dashboard-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .weekly-menu-grid { grid-template-columns: 1fr !important; }
+            .calendar-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+    
+        @media (max-width: 1024px) {
+            .sidebar.show { height: 100vh; overflow-y: auto; }
+            .sidebar.show ~ .main-content { display: none; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header-mobile">
+                <a href="index.html" class="nav-brand">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/>
+                        <path d="M10 2c1 .5 2 2 2 5"/>
+                    </svg>
+                    Healthy Bites
+                </a>
+                <button class="sidebar-hamburger" onclick="toggleDashboardMenu()" aria-label="Toggle Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#tab-dashboard" class="sidebar-link active" onclick="switchTab(event, 'tab-dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#tab-meal-plans" class="sidebar-link" onclick="switchTab(event, 'tab-meal-plans')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Meal Plans
+                </a>
+                <a href="#tab-calendar" class="sidebar-link" onclick="switchTab(event, 'tab-calendar')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Calendar
+                </a>
+                <a href="#tab-billing" class="sidebar-link" onclick="switchTab(event, 'tab-billing')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    Billing
+                </a>
+                <a href="index.html" class="sidebar-link" style="margin-top: auto; color: #f44336;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <h1 style="font-size: 28px; margin-bottom: 4px;">Good morning, Sarah!</h1>
+                    <p style="margin-bottom: 0;">Here is your meal overview for this week.</p>
+                </div>
+                <div class="user-profile">
+                    <a href="#" id="darkModeToggle" class="btn btn-secondary" style="padding: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></a>
+                    <a href="#" id="rtlToggle" class="btn btn-secondary" style="padding: 10px; border-radius: 50%; font-weight: bold; font-size: 12px; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px;">RTL</a>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></a>
+                    <div class="user-avatar">S</div>
+                </div>
+            </header>
+
+            <div id="tab-dashboard" class="tab-pane active">
+                <div class="dashboard-grid">
+                    <!-- Stat Card 1 -->
+                    <div class="premium-card stat-card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h4>Active Plan</h4>
+                                <div class="value">Junior Weekly</div>
+                                <div style="color: var(--color-primary); font-size: 14px; margin-top: 8px; font-weight: 500;">Renews in 3 days</div>
+                            </div>
+                            <div style="width: 48px; height: 48px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat Card 2 -->
+                    <div class="premium-card stat-card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h4>Meals Delivered</h4>
+                                <div class="value">12 / 15</div>
+                                <div style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">This month</div>
+                            </div>
+                            <div class="progress-ring">
+                                <div class="progress-inner"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat Card 3 -->
+                    <div class="premium-card stat-card" style="background: var(--color-primary); color: white;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h4 style="color: rgba(255,255,255,0.8);">Next Meal</h4>
+                                <div class="value" style="color: white; font-size: 24px;">Grilled Chicken Salad</div>
+                                <div style="color: rgba(255,255,255,0.9); font-size: 14px; margin-top: 8px;">Tomorrow, 12:00 PM</div>
+                            </div>
+                            <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Allergy & Preferences -->
+                <div class="premium-card" style="margin-bottom: 32px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h3 style="margin-bottom: 0;">Dietary Preferences</h3>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">Edit Preferences</button>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <span style="background: rgba(244,93,72,0.1); color: var(--color-highlight); padding: 8px 16px; border-radius: 50px; font-weight: 500; font-size: 14px;">No Peanuts</span>
+                        <span style="background: rgba(91,192,235,0.1); color: var(--color-accent); padding: 8px 16px; border-radius: 50px; font-weight: 500; font-size: 14px;">Dairy-Free</span>
+                        <span style="background: rgba(76,175,80,0.1); color: var(--color-primary); padding: 8px 16px; border-radius: 50px; font-weight: 500; font-size: 14px;">High Protein</span>
+                    </div>
+                </div>
+
+                <!-- Weekly Calendar Overview -->
+                <div class="premium-card">
+                    <h3 style="margin-bottom: 24px;">This Week's Menu</h3>
+                    <div class="weekly-menu-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
+                        <!-- Monday -->
+                        <div style="border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; text-align: center; position: relative; overflow: hidden;">
+                            <div style="font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px;">MON</div>
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80" alt="Salad" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; font-size: 14px;">Quinoa Salad</div>
+                            <div style="position: absolute; top: 12px; right: 12px; width: 12px; height: 12px; background: var(--color-primary); border-radius: 50%;"></div>
+                        </div>
+                        <!-- Tuesday -->
+                        <div style="border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; text-align: center;">
+                            <div style="font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px;">TUE</div>
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80" alt="Pizza" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; font-size: 14px;">Veggie Wrap</div>
+                        </div>
+                        <!-- Wednesday -->
+                        <div style="border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; text-align: center;">
+                            <div style="font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px;">WED</div>
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80" alt="Lunchbox" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; font-size: 14px;">Bento Box</div>
+                        </div>
+                        <!-- Thursday -->
+                        <div style="border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; text-align: center;">
+                            <div style="font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px;">THU</div>
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=300&q=80" alt="Meal" style="width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; font-size: 14px;">Turkey Sandwich</div>
+                        </div>
+                        <!-- Friday -->
+                        <div style="border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; text-align: center;">
+                            <div style="font-size: 14px; color: var(--text-secondary); font-weight: 600; margin-bottom: 8px;">FRI</div>
+                            <div style="width: 100%; height: 100px; background: rgba(76,175,80,0.05); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; color: var(--color-primary); border: 2px dashed rgba(76,175,80,0.3); cursor: pointer;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </div>
+                            <div style="font-weight: 600; font-size: 14px; color: var(--color-primary);">Select Meal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-meal-plans" class="tab-pane">
+                <div class="premium-card">
+                    <h2 style="margin-bottom: 16px;">Meal Plans</h2>
+                    <p style="color: var(--text-secondary);">Manage your child's meal plans and upcoming subscription renewals here.</p>
+                    <div style="margin-top: 24px;">
+                        <div style="padding: 24px; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4>Junior Weekly Plan</h4>
+                                <p style="color: var(--text-secondary); margin-bottom: 0;">5 Meals / Week &middot; Renews Oct 15</p>
+                            </div>
+                            <button class="btn btn-secondary" style="padding: 8px 16px;">Manage</button>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">+ Add New Subscription</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-calendar" class="tab-pane">
+                <div class="premium-card">
+                    <h2 style="margin-bottom: 16px;">Calendar</h2>
+                    <p style="color: var(--text-secondary);">View the complete meal delivery calendar for the month.</p>
+                    <div style="margin-top: 24px;">
+                        <div class="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center;">
+                            <div style="font-weight: 600; padding: 8px;">Sun</div><div style="font-weight: 600; padding: 8px;">Mon</div><div style="font-weight: 600; padding: 8px;">Tue</div><div style="font-weight: 600; padding: 8px;">Wed</div><div style="font-weight: 600; padding: 8px;">Thu</div><div style="font-weight: 600; padding: 8px;">Fri</div><div style="font-weight: 600; padding: 8px;">Sat</div>
+                            <!-- Dummy days -->
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px; color: #ccc;">29</div>
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px; color: #ccc;">30</div>
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">1</div>
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px; background: rgba(76,175,80,0.1); color: var(--color-primary); font-weight: bold;">2</div>
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">3</div>
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">4</div>
+                            <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-billing" class="tab-pane">
+                <div class="premium-card">
+                    <h2 style="margin-bottom: 16px;">Billing & Invoices</h2>
+                    <p style="color: var(--text-secondary);">View past payments and update your billing information.</p>
+                    <div style="margin-top: 24px;">
+                        <div class="table-responsive" style="overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch;"><table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 600px;">
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <th style="padding: 12px 8px; color: var(--text-secondary);">Date</th>
+                                <th style="padding: 12px 8px; color: var(--text-secondary);">Description</th>
+                                <th style="padding: 12px 8px; color: var(--text-secondary);">Amount</th>
+                                <th style="padding: 12px 8px; color: var(--text-secondary);">Status</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 16px 8px;">Oct 01, 2026</td>
+                                <td style="padding: 16px 8px;">Junior Weekly Plan</td>
+                                <td style="padding: 16px 8px;">$45.00</td>
+                                <td style="padding: 16px 8px;"><span style="background: rgba(76,175,80,0.1); color: var(--color-primary); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">Paid</span></td>
+                            </tr>
+                        </table></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function switchTab(event, tabId) {
+            event.preventDefault();
+            // Remove active class from all links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            // Add active class to clicked link
+            event.currentTarget.classList.add('active');
+            
+            // Hide all tabs
+            document.querySelectorAll('.tab-pane').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+
+    <script>
+    function toggleDashboardMenu() {
+        const sidebar = document.querySelector('.sidebar');
+        const isShowing = sidebar.classList.toggle('show');
+        document.body.style.overflow = isShowing ? 'hidden' : '';
+    }
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.addEventListener('click', () => {
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar.classList.contains('show')) {
+                sidebar.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+    </script>
+</body>
+
+</html>
+

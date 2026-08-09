@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Flexible meal plans for your family. Choose a subscription that fits your child's schedule.">
+    <title>Subscriptions - Healthy Bites</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z'/><path d='M10 2c1 .5 2 2 2 5'/></svg>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .pricing-card {
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: visible !important;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--color-primary);
+            transform: scale(1.05);
+            z-index: 10;
+            margin-top: 16px;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .pricing-card.popular {
+                transform: none;
+                margin-top: 24px;
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        .price-badge {
+            background: var(--color-primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li svg {
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        /* Accordion Styles */
+        details.faq-accordion {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        details.faq-accordion:hover {
+            border-color: var(--color-primary);
+        }
+
+        details.faq-accordion summary {
+            padding: 24px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            list-style: none;
+            /* Hide default arrow */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-primary);
+        }
+
+        details.faq-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.faq-accordion summary::after {
+            content: '+';
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--color-primary);
+            transition: transform 0.3s;
+        }
+
+        details.faq-accordion[open] summary::after {
+            content: '−';
+            /* Minus sign */
+        }
+
+        details.faq-accordion p {
+            padding: 0 24px 24px;
+            margin: 0;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                    <path d="M10 2c1 .5 2 2 2 5" />
+                </svg>
+                Healthy Bites
+            </a>
+
+
+
+            <button class="hamburger-menu-btn" id="mainNavToggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="nav-collapse-wrapper">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home-2.html" class="nav-link">Home 2</a>
+                    <a href="meal-plans.html" class="nav-link">Meal Plans</a>
+                    <a href="daily-menu.html" class="nav-link">Daily Menu</a>
+                    <a href="nutrition.html" class="nav-link">Nutrition</a>
+                    <a href="subscriptions.html" class="nav-link active">Subscriptions</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div class="nav-item-dropdown desktop-dashboard-dropdown">
+                <a href="#" class="nav-link">Dashboard ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-dashboard.html">Admin</a>
+                    <a href="parent-dashboard.html">Parents</a>
+                    <a href="staff-dashboard.html">Staff</a>
+                </div>
+            </div>
+            <a href="admin-dashboard.html" class="nav-link mobile-dashboard-link">Admin Dashboard</a>
+            <a href="parent-dashboard.html" class="nav-link mobile-dashboard-link">Parents Dashboard</a>
+            <a href="staff-dashboard.html" class="nav-link mobile-dashboard-link">Staff Dashboard</a>
+
+                </div>
+
+                <div class="nav-actions">
+                    <a href="#" id="darkModeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" id="rtlToggle" class="icon-btn" aria-label="Toggle RTL">
+                        <span style="font-size: 14px; font-weight: 600;">RTL</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <header class="hero" style="padding: 250px 0 200px; position: relative; overflow: hidden; color: white;">
+        <div
+            style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('assets/images/subscription-hero.jpg') center/cover; z-index: -1;">
+        </div>
+        <div class="container text-center animate-on-scroll">
+            <h1 style="font-size: 64px; margin-bottom: 24px; color: white;">Flexible Plans for Your Family</h1>
+            <p style="font-size: 20px; max-width: 600px; margin: 0 auto; color: white; line-height: 1.6;">Choose a
+                subscription that perfectly fits your child's schedule.<br>Pause, modify, or cancel anytime from your
+                dashboard.</p>
+        </div>
+    </header>
+
+    <!-- Section 2: Pricing Plans -->
+    <section class="section" style="background: white;">
+        <div class="container text-center">
+            <h2 style="font-size: 40px; margin-bottom: 64px;">Choose Your Plan</h2>
+            <div class="grid-3" style="align-items: stretch;">
+                <div class="premium-card pricing-card animate-on-scroll">
+                    <div style="margin-bottom: 32px;">
+                        <h3 style="font-size: 28px; margin-bottom: 8px;">Weekly</h3>
+                        <p style="color: var(--text-secondary);">Perfect for trying us out.</p>
+                    </div>
+                    <div style="font-size: 56px; font-weight: 700; margin-bottom: 32px; color: var(--color-primary);">
+                        $35<span style="font-size: 18px; color: var(--text-secondary); font-weight: 500;">/wk</span>
+                    </div>
+                    <ul class="feature-list" style="text-align: left; margin-bottom: 40px; flex: 1;">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> 5 fresh meals per week</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Basic allergy management</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Parent dashboard access</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-secondary" style="width: 100%;">Get Started</a>
+                </div>
+
+                <div class="premium-card pricing-card popular animate-on-scroll" style="animation-delay: 0.1s;">
+                    <div style="text-align: center; margin-bottom: 16px;">
+                        <div class="price-badge"
+                            style="position: static; transform: none; margin: 0; display: inline-block;">Most Popular
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 32px;">
+                        <h3 style="font-size: 28px; margin-bottom: 8px;">Monthly</h3>
+                        <p style="color: var(--text-secondary);">The best value for a full month.</p>
+                    </div>
+                    <div style="font-size: 56px; font-weight: 700; margin-bottom: 32px; color: var(--color-primary);">
+                        $120<span style="font-size: 18px; color: var(--text-secondary); font-weight: 500;">/mo</span>
+                    </div>
+                    <ul class="feature-list" style="text-align: left; margin-bottom: 40px; flex: 1;">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> 20 fresh meals per month</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Advanced allergy management</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Weekly menu customization</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Priority support</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                </div>
+
+                <div class="premium-card pricing-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <div style="margin-bottom: 32px;">
+                        <h3 style="font-size: 28px; margin-bottom: 8px;">Sibling</h3>
+                        <p style="color: var(--text-secondary);">Discounted rate for two children.</p>
+                    </div>
+                    <div style="font-size: 56px; font-weight: 700; margin-bottom: 32px; color: var(--color-primary);">
+                        $200<span style="font-size: 18px; color: var(--text-secondary); font-weight: 500;">/mo</span>
+                    </div>
+                    <ul class="feature-list" style="text-align: left; margin-bottom: 40px; flex: 1;">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> 40 fresh meals per month</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Separate allergy profiles</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Individual menu choices</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg> Consolidated billing</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-secondary" style="width: 100%;">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Subscription Features -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container text-center animate-on-scroll">
+            <h2 style="font-size: 40px; margin-bottom: 16px;">What's Included in Every Plan</h2>
+            <p style="font-size: 18px; max-width: 600px; margin: 0 auto 64px; color: var(--text-secondary);">We believe
+                in providing exceptional value, no matter which plan you choose.</p>
+
+            <div class="grid-3" style="text-align: left;">
+                <div class="premium-card">
+                    <div
+                        style="width: 56px; height: 56px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h4 style="font-size: 20px; margin-bottom: 12px;">Smart Dashboard</h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Manage your subscription, view upcoming
+                        menus, and set allergy preferences all from our beautiful parent dashboard.</p>
+                </div>
+
+                <div class="premium-card">
+                    <div
+                        style="width: 56px; height: 56px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h4 style="font-size: 20px; margin-bottom: 12px;">Nutritionist Approved</h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Every single meal is reviewed and
+                        approved by pediatric nutritionists to ensure it meets strict dietary guidelines.</p>
+                </div>
+
+                <div class="premium-card">
+                    <div
+                        style="width: 56px; height: 56px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h4 style="font-size: 20px; margin-bottom: 12px;">Pause Anytime</h4>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Going on vacation? Child sick? You can
+                        easily pause your subscription for specific days with just one click.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: FAQ (Accordion) -->
+    <section class="section" style="background: white;">
+        <div class="container animate-on-scroll">
+            <h2 class="text-center" style="font-size: 40px; margin-bottom: 48px;">Common Questions</h2>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <details class="faq-accordion" open>
+                    <summary>Can I change my plan later?</summary>
+                    <p>Yes, upgrades and downgrades are processed instantly. If you upgrade mid-cycle, your account will
+                        be prorated automatically. You have full control from your parent dashboard.</p>
+                </details>
+
+                <details class="faq-accordion">
+                    <summary>What if my child has severe allergies?</summary>
+                    <p>Our facility is 100% nut-free. You can specify other allergies in your dashboard, and we will
+                        safely prepare substitute meals free from gluten, dairy, or specific allergens.</p>
+                </details>
+
+                <details class="faq-accordion">
+                    <summary>How do pauses and cancellations work?</summary>
+                    <p>You can pause your plan up to 24 hours before a scheduled delivery, saving your credits for
+                        later. Cancellations take effect at the end of your current billing cycle.</p>
+                </details>
+
+                <details class="faq-accordion">
+                    <summary>How is the food delivered?</summary>
+                    <p>Meals are prepared fresh every morning and delivered directly to the school canteen in
+                        temperature-controlled transport, labeled specifically for your child.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: CTA / Footer (Copied from Home) -->
+    <section class="section" style="background: #111; color: white; padding-bottom: 40px;">
+        <div class="container text-center animate-on-scroll"
+            style="margin-bottom: 80px; padding: 64px; background: rgba(255,255,255,0.05); border-radius: 32px; border: 1px solid rgba(255,255,255,0.1);">
+            <h2 style="font-size: 48px; color: white; margin-bottom: 24px;">Ready to Transform School Lunches?</h2>
+            <p style="font-size: 20px; color: #888; margin-bottom: 40px;">Join thousands of families enjoying
+                stress-free, healthy school meals.</p>
+            <a href="register.html" class="btn btn-primary" style="padding: 16px 40px; font-size: 18px;">Start Your
+                Subscription</a>
+        </div>
+
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html"
+                    style="font-size: 24px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                        <path d="M10 2c1 .5 2 2 2 5" />
+                    </svg>
+                    Healthy Bites
+                </a>
+                <p style="color: #888; margin-bottom: 24px;">Premium school meals redefining the way children eat.
+                    Trustworthy, nutritious, and perfectly portioned.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Explore</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="meal-plans.html" style="color: #888;">Meal Plans</a></li>
+                    <li><a href="daily-menu.html" style="color: #888;">Daily Menu</a></li>
+                    <li><a href="nutrition.html" style="color: #888;">Nutrition</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="about.html" style="color: #888;">About Us</a></li>
+                    <li><a href="contact.html" style="color: #888;">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: #888;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: #888;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #333; padding-top: 40px; text-align: center; color: #888;">
+            <p>&copy; 2026 Healthy Bites. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

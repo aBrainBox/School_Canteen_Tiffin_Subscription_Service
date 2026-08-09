@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the strict nutritional guidelines behind every Healthy Bites meal.">
+    <title>Nutrition - Healthy Bites</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z'/><path d='M10 2c1 .5 2 2 2 5'/></svg>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .metric-card {
+            padding: 40px 24px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .expert-card {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            text-align: left;
+            padding: 32px;
+        }
+
+        .expert-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 4px solid var(--bg-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .expert-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                    <path d="M10 2c1 .5 2 2 2 5" />
+                </svg>
+                Healthy Bites
+            </a>
+
+
+
+            <button class="hamburger-menu-btn" id="mainNavToggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="nav-collapse-wrapper">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home-2.html" class="nav-link">Home 2</a>
+                    <a href="meal-plans.html" class="nav-link">Meal Plans</a>
+                    <a href="daily-menu.html" class="nav-link">Daily Menu</a>
+                    <a href="nutrition.html" class="nav-link active">Nutrition</a>
+                    <a href="subscriptions.html" class="nav-link">Subscriptions</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div class="nav-item-dropdown desktop-dashboard-dropdown">
+                <a href="#" class="nav-link">Dashboard ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-dashboard.html">Admin</a>
+                    <a href="parent-dashboard.html">Parents</a>
+                    <a href="staff-dashboard.html">Staff</a>
+                </div>
+            </div>
+            <a href="admin-dashboard.html" class="nav-link mobile-dashboard-link">Admin Dashboard</a>
+            <a href="parent-dashboard.html" class="nav-link mobile-dashboard-link">Parents Dashboard</a>
+            <a href="staff-dashboard.html" class="nav-link mobile-dashboard-link">Staff Dashboard</a>
+
+                </div>
+
+                <div class="nav-actions">
+                    <a href="#" id="darkModeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" id="rtlToggle" class="icon-btn" aria-label="Toggle RTL">
+                        <span style="font-size: 14px; font-weight: 600;">RTL</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero (Matching Contact Page Height) -->
+    <header class="hero" style="padding: 250px 0 200px; position: relative; overflow: hidden; color: white;">
+        <div
+            style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('assets/images/nutrition-hero.jpg') center/cover; z-index: -1;">
+        </div>
+        <div class="container text-center animate-on-scroll">
+            <h1 style="font-size: 64px; margin-bottom: 24px; color: white;">Our Nutritional Promise</h1>
+            <p style="font-size: 20px; max-width: 600px; margin: 0 auto; color: white; line-height: 1.6;">Every meal is
+                thoughtfully crafted by pediatric nutritionists.<br>We fuel growing minds with wholesome, balanced
+                ingredients.</p>
+        </div>
+    </header>
+
+    <!-- Section 2: Core Philosophy -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="text-center animate-on-scroll" style="margin-bottom: 64px;">
+                <h2 style="font-size: 40px; margin-bottom: 16px;">The Foundation of Health</h2>
+                <p style="font-size: 18px; max-width: 600px; margin: 0 auto; color: var(--text-secondary);">We refuse to
+                    compromise on what goes into our meals.</p>
+            </div>
+
+            <div class="grid-3 text-center">
+                <div class="premium-card animate-on-scroll">
+                    <img src="assets/images/whole-food.jpg" alt="Whole Foods"
+                        style="width: 100%; height: 200px; border-radius: 16px; object-fit: cover; margin-bottom: 24px; display: block; box-shadow: var(--shadow-soft);">
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">100% Whole Foods</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">We use only unrefined, whole ingredients.
+                        You will never find processed meats, artificial colors, or high-fructose corn syrup in our
+                        kitchens.</p>
+                </div>
+                <div class="premium-card animate-on-scroll" style="animation-delay: 0.1s;">
+                    <img src="assets/images/balance.jpg" alt="Balanced Macros"
+                        style="width: 100%; height: 200px; border-radius: 16px; object-fit: cover; margin-bottom: 24px; display: block; box-shadow: var(--shadow-soft);">
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Balanced Macros</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">Every lunch is perfectly balanced with
+                        lean proteins, complex carbohydrates, and healthy fats to provide sustained energy for the
+                        afternoon.</p>
+                </div>
+                <div class="premium-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <img src="assets/images/local.jpg" alt="Locally Sourced"
+                        style="width: 100%; height: 200px; border-radius: 16px; object-fit: cover; margin-bottom: 24px; display: block; box-shadow: var(--shadow-soft);">
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Locally Sourced</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">We partner directly with local farmers to
+                        bring seasonal, pesticide-free produce to your child's plate within 48 hours of harvest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Nutritional Metrics -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container text-center animate-on-scroll">
+            <h2 style="font-size: 40px; margin-bottom: 48px;">By The Numbers</h2>
+            <div class="grid-4">
+                <div class="metric-card">
+                    <div class="metric-value" style="color: var(--color-primary);">0%</div>
+                    <div style="font-weight: 600; color: var(--text-primary);">Refined Sugars</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Naturally sweetened only
+                    </p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: var(--color-primary);">100%</div>
+                    <div style="font-weight: 600; color: var(--text-primary);">Whole Grains</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">For sustained energy</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: var(--color-primary);">3+</div>
+                    <div style="font-weight: 600; color: var(--text-primary);">Veggie Servings</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Hidden and visible</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: var(--color-primary);">24h</div>
+                    <div style="font-weight: 600; color: var(--text-primary);">Farm to Kitchen</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">Maximum nutrient
+                        retention</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Dietary Accommodations -->
+    <section class="section" style="background: white;">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="animate-on-scroll" style="position: relative;">
+                <img src="assets/images/safe.jpg" alt="Fresh Ingredients"
+                    style="border-radius: 32px; box-shadow: var(--shadow-hover); position: relative; z-index: 1;">
+                <div
+                    style="position: absolute; top: -20px; left: -20px; width: 100px; height: 100px; background: var(--color-accent); border-radius: 50%; filter: blur(40px); opacity: 0.3; z-index: 0;">
+                </div>
+            </div>
+            <div class="animate-on-scroll">
+                <h2 style="font-size: 40px; margin-bottom: 24px;">Safe for Every Student</h2>
+                <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 32px;">We
+                    understand the stress of managing severe food allergies. Our facilities and protocols are designed
+                    to give parents complete peace of mind.</p>
+
+                <ul style="list-style: none; padding: 0;">
+                    <li style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px;">
+                        <div
+                            style="width: 32px; height: 32px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px;">
+                            ✓</div>
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 4px;">100% Nut & Peanut Free Facility</h4>
+                            <p style="color: var(--text-secondary); font-size: 15px;">Our main kitchen completely
+                                prohibits the entry of any tree nuts or peanuts.</p>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px;">
+                        <div
+                            style="width: 32px; height: 32px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px;">
+                            ✓</div>
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 4px;">Gluten & Dairy Alternatives</h4>
+                            <p style="color: var(--text-secondary); font-size: 15px;">Available every single day at no
+                                extra cost, prepared in isolated zones to prevent cross-contact.</p>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 16px;">
+                        <div
+                            style="width: 32px; height: 32px; background: rgba(76,175,80,0.1); color: var(--color-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px;">
+                            ✓</div>
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 4px;">Transparent Ingredient Lists</h4>
+                            <p style="color: var(--text-secondary); font-size: 15px;">Every component of every meal is
+                                thoroughly documented in your parent dashboard.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Meet The Experts -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container animate-on-scroll">
+            <h2 class="text-center" style="font-size: 40px; margin-bottom: 64px;">Designed by Experts</h2>
+            <div class="grid-2">
+                <div class="premium-card expert-card">
+                    <img src="assets/images/expert1.avif" alt="Dr. Sarah Jenkins" class="expert-image">
+                    <div>
+                        <h4 style="font-size: 20px; margin-bottom: 4px;">Dr. Sarah Jenkins</h4>
+                        <div
+                            style="color: var(--color-primary); font-weight: 600; font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Lead Pediatric Nutritionist</div>
+                        <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.6;">"My goal is to make
+                            healthy eating joyful for kids. We design menus that look and taste incredible, while
+                            secretly packing in all the essential vitamins they need to thrive at school."</p>
+                    </div>
+                </div>
+                <div class="premium-card expert-card">
+                    <img src="assets/images/expert2.avif" alt="Michael Chen" class="expert-image">
+                    <div>
+                        <h4 style="font-size: 20px; margin-bottom: 4px;">Michael Chen</h4>
+                        <div
+                            style="color: var(--color-primary); font-weight: 600; font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Executive Health Chef</div>
+                        <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.6;">"Translating
+                            clinical nutrition into delicious, kid-friendly meals is an art. We use culinary techniques
+                            to enhance natural flavors without relying on salt or sugar."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: CTA / Footer (Copied from Home) -->
+    <section class="section" style="background: #111; color: white; padding-bottom: 40px;">
+
+
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html"
+                    style="font-size: 24px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                        <path d="M10 2c1 .5 2 2 2 5" />
+                    </svg>
+                    Healthy Bites
+                </a>
+                <p style="color: #888; margin-bottom: 24px;">Premium school meals redefining the way children eat.
+                    Trustworthy, nutritious, and perfectly portioned.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Explore</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="meal-plans.html" style="color: #888;">Meal Plans</a></li>
+                    <li><a href="daily-menu.html" style="color: #888;">Daily Menu</a></li>
+                    <li><a href="nutrition.html" style="color: #888;">Nutrition</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="about.html" style="color: #888;">About Us</a></li>
+                    <li><a href="contact.html" style="color: #888;">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: #888;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: #888;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #333; padding-top: 40px; text-align: center; color: #888;">
+            <p>&copy; 2026 Healthy Bites. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

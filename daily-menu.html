@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="View the fresh, nutritious daily menu options available this week at Healthy Bites.">
+    <title>Daily Menu - Healthy Bites</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z'/><path d='M10 2c1 .5 2 2 2 5'/></svg>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .day-tab {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .day-tab:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .day-tab.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-primary);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diet-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag-nf {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--color-primary);
+        }
+
+        .tag-gf {
+            background: rgba(255, 184, 77, 0.1);
+            color: var(--color-secondary);
+        }
+
+        .tag-df {
+            background: rgba(91, 192, 235, 0.1);
+            color: var(--color-accent);
+        }
+
+        .menu-category {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .day-tabs-container {
+                overflow-x: auto;
+                padding-bottom: 16px;
+                justify-content: flex-start !important;
+            }
+
+            .day-tab {
+                white-space: nowrap;
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                    <path d="M10 2c1 .5 2 2 2 5" />
+                </svg>
+                Healthy Bites
+            </a>
+
+
+
+            <button class="hamburger-menu-btn" id="mainNavToggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="nav-collapse-wrapper">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home-2.html" class="nav-link">Home 2</a>
+                    <a href="meal-plans.html" class="nav-link">Meal Plans</a>
+                    <a href="daily-menu.html" class="nav-link active">Daily Menu</a>
+                    <a href="nutrition.html" class="nav-link">Nutrition</a>
+                    <a href="subscriptions.html" class="nav-link">Subscriptions</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <div class="nav-item-dropdown desktop-dashboard-dropdown">
+                <a href="#" class="nav-link">Dashboard ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-dashboard.html">Admin</a>
+                    <a href="parent-dashboard.html">Parents</a>
+                    <a href="staff-dashboard.html">Staff</a>
+                </div>
+            </div>
+            <a href="admin-dashboard.html" class="nav-link mobile-dashboard-link">Admin Dashboard</a>
+            <a href="parent-dashboard.html" class="nav-link mobile-dashboard-link">Parents Dashboard</a>
+            <a href="staff-dashboard.html" class="nav-link mobile-dashboard-link">Staff Dashboard</a>
+
+                </div>
+
+                <div class="nav-actions">
+                    <a href="#" id="darkModeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" id="rtlToggle" class="icon-btn" aria-label="Toggle RTL">
+                        <span style="font-size: 14px; font-weight: 600;">RTL</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <header class="hero" style="padding: 250px 0 200px; position: relative; overflow: hidden; color: white;">
+        <div
+            style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('assets/images/menu-hero.jpg') center/cover; z-index: -1;">
+        </div>
+        <div class="container text-center animate-on-scroll">
+            <h1 style="font-size: 64px; margin-bottom: 24px; color: white;">This Week's Menu</h1>
+            <p style="font-size: 20px; max-width: 600px; margin: 0 auto; color: white; line-height: 1.6;">Explore the
+                fresh, chef-crafted meals we're serving this week.<br>Hover over any dish to see full nutritional
+                details.</p>
+        </div>
+    </header>
+
+    <!-- Section 2: Menu Grid with Day Selector -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <!-- Day Selector -->
+            <div class="day-tabs-container animate-on-scroll"
+                style="display: flex; gap: 16px; justify-content: center; margin-bottom: 64px;">
+                <button class="day-tab active" onclick="switchDay('monday')">Monday</button>
+                <button class="day-tab" onclick="switchDay('tuesday')">Tuesday</button>
+                <button class="day-tab" onclick="switchDay('wednesday')">Wednesday</button>
+                <button class="day-tab" onclick="switchDay('thursday')">Thursday</button>
+                <button class="day-tab" onclick="switchDay('friday')">Friday</button>
+            </div>
+
+            <!-- MONDAY -->
+            <div id="menu-monday" class="grid-3 menu-day-grid" style="display: grid;">
+                <div class="menu-card animate-on-scroll">
+                    <img src="assets/images/monday-menu1.jpg" alt="Harvest Bowl" class="menu-img">
+                    <div class="menu-content">
+                        <div>
+                            <span class="diet-tag tag-nf">Nut-Free</span>
+                            <span class="diet-tag tag-gf">Gluten-Free</span>
+                        </div>
+                        <div class="menu-category">Main Course</div>
+                        <h3 style="font-size: 24px; margin-bottom: 16px;">Rainbow Harvest Quinoa Bowl</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; flex: 1;">A vibrant bowl featuring
+                            tricolor organic quinoa, roasted sweet potatoes, steamed broccoli, and a light citrus-herb
+                            dressing.</p>
+                        <div
+                            style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px;">
+                            <span>Calories: 420</span>
+                            <span>Protein: 14g</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" style="animation-delay: 0.1s;">
+                    <img src="assets/images/monday-menu2.jpg" alt="Veggie Wrap" class="menu-img">
+                    <div class="menu-content">
+                        <div>
+                            <span class="diet-tag tag-nf">Nut-Free</span>
+                            <span class="diet-tag tag-df">Dairy-Free</span>
+                        </div>
+                        <div class="menu-category">Alternative Option</div>
+                        <h3 style="font-size: 24px; margin-bottom: 16px;">Crunchy Veggie & Hummus Wrap</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; flex: 1;">Whole wheat wrap packed with
+                            house-made chickpea hummus, shredded carrots, crisp cucumbers, and organic spinach.</p>
+                        <div
+                            style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px;">
+                            <span>Calories: 380</span>
+                            <span>Protein: 12g</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <img src="assets/images/monday-menu3.jpg" alt="Fruit Cup" class="menu-img">
+                    <div class="menu-content">
+                        <div>
+                            <span class="diet-tag tag-nf">Nut-Free</span>
+                            <span class="diet-tag tag-gf">GF</span>
+                            <span class="diet-tag tag-df">DF</span>
+                        </div>
+                        <div class="menu-category">Fresh Side</div>
+                        <h3 style="font-size: 24px; margin-bottom: 16px;">Seasonal Berry & Melon Salad</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; flex: 1;">A refreshing side of locally
+                            sourced strawberries, blueberries, and honeydew melon, served fresh without any added
+                            sugars.</p>
+                        <div
+                            style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px;">
+                            <span>Calories: 90</span>
+                            <span>Protein: 1g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TUESDAY -->
+            <div id="menu-tuesday" class="grid-3 menu-day-grid" style="display: none;">
+                <div class="menu-card animate-on-scroll">
+                    <img src="assets/images/tue-menu1.jpg" alt="Taco Bowl" class="menu-img">
+                    <div class="menu-content">
+                        <div>
+                            <span class="diet-tag tag-nf">Nut-Free</span>
+                            <span class="diet-tag tag-gf">Gluten-Free</span>
+                        </div>
+                        <div class="menu-category">Main Course</div>
+                        <h3 style="font-size: 24px; margin-bottom: 16px;">Taco Tuesday Chicken Bowl</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; flex: 1;">Grilled seasoned chicken
+                            over brown rice, topped with black beans, sweet corn, mild salsa, and a sprinkle of cheddar
+                            cheese.</p>
+                        <div
+                            style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px;">
+                            <span>Calories: 480</span>
+                            <span>Protein: 22g</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" style="animation-delay: 0.1s;">
+                    <img src="assets/images/tue-menu2.jpg" alt="Lentil Bowl" class="menu-img">
+                    <div class="menu-content">
+                        <div>
+                            <span class="diet-tag tag-nf">Nut-Free</span>
+                            <span class="diet-tag tag-df">Dairy-Free</span>
+                        </div>
+                        <div class="menu-category">Alternative Option</div>
+                        <h3 style="font-size: 24px; margin-bottom: 16px;">Spiced Lentil Taco Bowl</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; flex: 1;">A vegetarian twist with
+                            savory slow-cooked lentils replacing the chicken, served with fresh guacamole and pico de
+                            gallo.</p>
+                        <div
+                            style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px;">
+                            <span>Calories: 410</span>
+                            <span>Protein: 16g</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card animate-on-scroll" style="animation-delay: 0.2s;">
+                    <img src="assets/images/tue-menu3.jpg" alt="Chips" class="menu-img">
+                    <div class="menu-content">
+                        <div>
+                            <span class="diet-tag tag-nf">Nut-Free</span>
+                            <span class="diet-tag tag-gf">GF</span>
+                            <span class="diet-tag tag-df">DF</span>
+                        </div>
+                        <div class="menu-category">Fresh Side</div>
+                        <h3 style="font-size: 24px; margin-bottom: 16px;">Baked Plantain Chips</h3>
+                        <p style="color: var(--text-secondary); line-height: 1.6; flex: 1;">Crispy, lightly salted baked
+                            plantain chips offering a healthier, satisfying crunch without the heavy oils.</p>
+                        <div
+                            style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 14px;">
+                            <span>Calories: 140</span>
+                            <span>Protein: 2g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEDNESDAY-FRIDAY (Placeholders) -->
+            <div id="menu-wednesday" class="grid-3 menu-day-grid" style="display: none;">
+                <div class="menu-card animate-on-scroll"
+                    style="grid-column: span 3; text-align: center; padding: 64px;">
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Wednesday Menu Available Soon</h3>
+                    <p style="color: var(--text-secondary);">Check back this weekend for the fully updated Wednesday
+                        menu.</p>
+                </div>
+            </div>
+            <div id="menu-thursday" class="grid-3 menu-day-grid" style="display: none;">
+                <div class="menu-card animate-on-scroll"
+                    style="grid-column: span 3; text-align: center; padding: 64px;">
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Thursday Menu Available Soon</h3>
+                    <p style="color: var(--text-secondary);">Check back this weekend for the fully updated Thursday
+                        menu.</p>
+                </div>
+            </div>
+            <div id="menu-friday" class="grid-3 menu-day-grid" style="display: none;">
+                <div class="menu-card animate-on-scroll"
+                    style="grid-column: span 3; text-align: center; padding: 64px;">
+                    <h3 style="font-size: 24px; margin-bottom: 16px;">Friday Menu Available Soon</h3>
+                    <p style="color: var(--text-secondary);">Check back this weekend for the fully updated Friday menu.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 3: Ingredients Highlight -->
+    <section class="section" style="background: white;">
+        <div class="container grid-2" style="align-items: center;">
+            <div class="animate-on-scroll">
+                <div
+                    style="color: var(--color-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">
+                    Fresh This Week</div>
+                <h2 style="font-size: 40px; margin-bottom: 24px;">Farm-Fresh Summer Squash</h2>
+                <p style="font-size: 18px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 32px;">This
+                    week we are proud to feature organic summer squash sourced directly from Green Valley Farms, located
+                    just 30 miles away. Packed with vitamins A and C, it's a delicious and healthy addition to our
+                    Thursday roasted vegetable blend.</p>
+
+                <div style="display: flex; gap: 24px; align-items: center;">
+                    <img src="assets/images/farmer.jpg" alt="Farmer"
+                        style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <div style="font-weight: 600; font-size: 18px;">Grown by Tom Harper</div>
+                        <div style="color: var(--text-secondary);">Green Valley Farms</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-on-scroll" style="position: relative;">
+                <img src="assets/images/farm-fresh.jpg" alt="Farm Fresh Squash"
+                    style="border-radius: 32px; box-shadow: var(--shadow-hover); position: relative; z-index: 1;">
+                <div
+                    style="position: absolute; bottom: -20px; right: -20px; width: 150px; height: 150px; background: var(--color-primary); border-radius: 50%; filter: blur(60px); opacity: 0.3; z-index: 0;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Allergy Reminder -->
+    <section class="section"
+        style="background: var(--color-primary); color: white; text-align: center; padding: 64px 0;">
+        <div class="container animate-on-scroll">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                style="margin-bottom: 24px;">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                </path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <h2 style="font-size: 32px; margin-bottom: 16px; color: white;">Have Allergy Updates?</h2>
+            <p style="font-size: 18px; max-width: 600px; margin: 0 auto 32px; color: rgba(255,255,255,0.9);">If your
+                child's dietary requirements have changed, please update their profile immediately to ensure they
+                receive the correct alternative meals.</p>
+            <a href="parent-dashboard.html" class="btn btn-primary"
+                style="background: white; color: var(--color-primary);">Update Preferences</a>
+        </div>
+    </section>
+
+    <!-- Section 5: CTA / Footer (Copied from Home) -->
+    <section class="section" style="background: #111; color: white; padding-bottom: 40px;">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html"
+                    style="font-size: 24px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                        <path d="M10 2c1 .5 2 2 2 5" />
+                    </svg>
+                    Healthy Bites
+                </a>
+                <p style="color: #888; margin-bottom: 24px;">Premium school meals redefining the way children eat.
+                    Trustworthy, nutritious, and perfectly portioned.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Explore</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="meal-plans.html" style="color: #888;">Meal Plans</a></li>
+                    <li><a href="daily-menu.html" style="color: #888;">Daily Menu</a></li>
+                    <li><a href="nutrition.html" style="color: #888;">Nutrition</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="about.html" style="color: #888;">About Us</a></li>
+                    <li><a href="contact.html" style="color: #888;">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: #888;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: #888;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #333; padding-top: 40px; text-align: center; color: #888;">
+            <p>&copy; 2026 Healthy Bites. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function switchDay(day) {
+            // Update tabs
+            document.querySelectorAll('.day-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.innerText.toLowerCase() === day) {
+                    tab.classList.add('active');
+                }
+            });
+            // Update grids
+            document.querySelectorAll('.menu-day-grid').forEach(grid => {
+                grid.style.display = 'none';
+            });
+            document.getElementById('menu-' + day).style.display = 'grid';
+        }
+    </script>
+</body>
+
+</html>

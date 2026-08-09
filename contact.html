@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Get in touch with Healthy Bites. We are here to help parents and schools with premium lunch subscriptions.">
+    <title>Contact - Healthy Bites</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234CAF50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z'/><path d='M10 2c1 .5 2 2 2 5'/></svg>">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-grid {
+            align-items: stretch;
+        }
+
+        .contact-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                    <path d="M10 2c1 .5 2 2 2 5" />
+                </svg>
+                Healthy Bites
+            </a>
+
+
+
+            <button class="hamburger-menu-btn" id="mainNavToggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="nav-collapse-wrapper">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home-2.html" class="nav-link">Home 2</a>
+                    <a href="meal-plans.html" class="nav-link">Meal Plans</a>
+                    <a href="daily-menu.html" class="nav-link">Daily Menu</a>
+                    <a href="nutrition.html" class="nav-link">Nutrition</a>
+                    <a href="subscriptions.html" class="nav-link">Subscriptions</a>
+                    <a href="contact.html" class="nav-link active">Contact</a>
+                    <div class="nav-item-dropdown desktop-dashboard-dropdown">
+                <a href="#" class="nav-link">Dashboard ▾</a>
+                <div class="dropdown-content">
+                    <a href="admin-dashboard.html">Admin</a>
+                    <a href="parent-dashboard.html">Parents</a>
+                    <a href="staff-dashboard.html">Staff</a>
+                </div>
+            </div>
+            <a href="admin-dashboard.html" class="nav-link mobile-dashboard-link">Admin Dashboard</a>
+            <a href="parent-dashboard.html" class="nav-link mobile-dashboard-link">Parents Dashboard</a>
+            <a href="staff-dashboard.html" class="nav-link mobile-dashboard-link">Staff Dashboard</a>
+
+                </div>
+
+                <div class="nav-actions">
+                    <a href="#" id="darkModeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" id="rtlToggle" class="icon-btn" aria-label="Toggle RTL">
+                        <span style="font-size: 14px; font-weight: 600;">RTL</span>
+                    </a>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <header class="hero" style="padding: 250px 0 200px; position: relative; overflow: hidden; color: white;">
+        <div
+            style="position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('assets/images/contact-hero.jpg') top/cover; z-index: -1;">
+        </div>
+        <div class="container text-center animate-on-scroll">
+            <h1 style="font-size: 64px; margin-bottom: 24px; color: white;">Get in Touch</h1>
+            <p style="font-size: 20px; max-width: 600px; margin: 0 auto; color: white; line-height: 1.6;">Our team is
+                ready to help parents and schools.<br>Reach out to us today and let's transform school lunches together.
+            </p>
+        </div>
+    </header>
+
+    <!-- Section 2: Contact Info & Form -->
+    <section class="section">
+        <div class="container grid-2 contact-grid">
+            <div class="animate-on-scroll" style="height: 100%;">
+                <div class="premium-card contact-card">
+                    <h2 style="font-size: 32px; margin-bottom: 32px; text-align: center;">Send a Message</h2>
+                    <form style="flex: 1; display: flex; flex-direction: column;">
+                        <div style="margin-bottom: 24px;">
+                            <label style="display: block; font-weight: 500; margin-bottom: 8px;">Email Address</label>
+                            <input type="email"
+                                style="width: 100%; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit;"
+                                required>
+                        </div>
+                        <div style="margin-bottom: 24px; flex: 1; display: flex; flex-direction: column;">
+                            <label style="display: block; font-weight: 500; margin-bottom: 8px;">Message</label>
+                            <textarea
+                                style="width: 100%; flex: 1; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; min-height: 150px;"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: auto;">Send
+                            Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="animate-on-scroll" style="height: 100%;">
+                <div class="premium-card contact-card">
+                    <h2 style="font-size: 32px; margin-bottom: 32px; text-align: left;">Contact Info</h2>
+
+                    <div style="margin-bottom: 32px; text-align: left;">
+                        <div style="font-weight: 600; font-size: 18px; margin-bottom: 8px;">Headquarters</div>
+                        <div style="color: var(--text-secondary); font-size: 16px; line-height: 1.6;">123 Education
+                            Ave<br>New York, NY 10001</div>
+                    </div>
+
+                    <div style="margin-bottom: 32px; text-align: left;">
+                        <div style="font-weight: 600; font-size: 18px; margin-bottom: 8px;">Phone</div>
+                        <div style="color: var(--text-secondary); font-size: 16px;">+1 (800) 123-4567</div>
+                    </div>
+
+                    <div style="margin-bottom: 40px; text-align: left;">
+                        <div style="font-weight: 600; font-size: 18px; margin-bottom: 8px;">Email</div>
+                        <div style="color: var(--text-secondary); font-size: 16px;">hello@healthybites.edu</div>
+                    </div>
+
+                    <div style="margin-top: auto; text-align: left;">
+                        <h4 style="font-size: 18px; margin-bottom: 16px;">Follow Us</h4>
+                        <div style="display: flex; justify-content: flex-start; gap: 16px;">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                    </path>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Schools Partnership -->
+    <section class="section" style="background: white;">
+        <div class="container text-center animate-on-scroll">
+            <h2 style="font-size: 40px; margin-bottom: 24px;">School Partnerships</h2>
+            <p style="font-size: 18px; max-width: 600px; margin: 0 auto 32px;">Are you a school looking to upgrade your
+                canteen experience? We offer wholesale integration.</p>
+            <a href="#" class="btn btn-primary">Partner With Us</a>
+        </div>
+    </section>
+
+    <!-- Section 4: Google Map -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container animate-on-scroll">
+            <div style="border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-hover); height: 400px;">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2155702581694!2d-73.98776892404068!3d40.75716167138356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1689269785890!5m2!1sen!2sus"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: CTA / Footer (Copied from Home) -->
+    <section class="section" style="background: #111; color: white; padding-bottom: 40px;">
+
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html"
+                    style="font-size: 24px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                        <path d="M10 2c1 .5 2 2 2 5" />
+                    </svg>
+                    Healthy Bites
+                </a>
+                <p style="color: #888; margin-bottom: 24px;">Premium school meals redefining the way children eat.
+                    Trustworthy, nutritious, and perfectly portioned.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Explore</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="meal-plans.html" style="color: #888;">Meal Plans</a></li>
+                    <li><a href="daily-menu.html" style="color: #888;">Daily Menu</a></li>
+                    <li><a href="nutrition.html" style="color: #888;">Nutrition</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Company</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="about.html" style="color: #888;">About Us</a></li>
+                    <li><a href="contact.html" style="color: #888;">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 24px;">Legal</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: #888;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: #888;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #333; padding-top: 40px; text-align: center; color: #888;">
+            <p>&copy; 2026 Healthy Bites. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
