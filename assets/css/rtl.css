@@ -1,0 +1,22 @@
+/* 
+    Premium School Canteen & Tiffin Subscription
+    RTL Styles
+*/
+
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+body.rtl .nav-brand {
+    /* Adjust logic if needed */
+}
+
+/* Add specific margin/padding reversals here as needed */
+body.rtl .container {
+    /* Container usually is fine, but for specific offsets */
+}
+
+body.rtl .navbar .nav-links {
+    /* Reverse margins if applied */
+}
