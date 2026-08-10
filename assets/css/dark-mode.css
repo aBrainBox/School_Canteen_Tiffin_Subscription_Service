@@ -14,8 +14,6 @@ body.dark-mode {
     --border-color: rgba(255,255,255,0.08);
     --shadow-soft: 0 4px 24px rgba(0,0,0,0.3);
     --shadow-hover: 0 12px 32px rgba(0,0,0,0.5);
-    
-    /* Update specific element colors if needed */
 }
 
 body.dark-mode .navbar {
@@ -26,4 +24,196 @@ body.dark-mode .navbar {
 body.dark-mode .btn-secondary {
     background-color: transparent;
     color: var(--text-primary);
+}
+
+/* Global Section Dark Mode */
+body.dark-mode .section,
+body.dark-mode section,
+body.dark-mode header:not(.hero),
+body.dark-mode footer {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .section[style*="var(--bg-secondary)"] {
+    background-color: var(--bg-secondary) !important;
+}
+
+body.dark-mode .section[style*="var(--bg-card)"] {
+    background-color: var(--bg-card) !important;
+}
+
+/* Fix Hero section overlays and specific hardcoded colors */
+body.dark-mode div[style*="background: rgba(255,255,255"] {
+    background: rgba(18, 24, 21, 0.7) !important;
+}
+
+body.dark-mode .floating-sec, 
+body.dark-mode div[style*="background: white"],
+body.dark-mode div[style*="background: #fff"],
+body.dark-mode div[style*="background-color: white"],
+body.dark-mode div[style*="background-color: #fff"] {
+    background: var(--bg-card) !important;
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode div[style*="color: var(--text-primary)"] {
+    color: var(--text-primary) !important;
+}
+
+/* Manage Meals Section specific overrides */
+body.dark-mode section[style*="background: var(--color-primary)"] {
+    background-color: var(--bg-secondary) !important;
+    background: var(--bg-secondary) !important;
+}
+
+body.dark-mode section[style*="background: var(--color-primary)"] h2,
+body.dark-mode section[style*="background: var(--color-primary)"] p {
+    color: var(--text-primary) !important;
+}
+
+/* Text color fixes for dark mode */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode p {
+    color: var(--text-secondary) !important;
+}
+
+/* Explicit overrides for all card components */
+body.dark-mode .premium-card,
+body.dark-mode .menu-card,
+body.dark-mode .plan-card,
+body.dark-mode .testimonial-card,
+body.dark-mode .card,
+body.dark-mode .feature-box,
+body.dark-mode .stat-card {
+    background-color: var(--bg-card) !important;
+    background: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+body.dark-mode .premium-card:hover,
+body.dark-mode .menu-card:hover,
+body.dark-mode .plan-card:hover,
+body.dark-mode .testimonial-card:hover,
+body.dark-mode .card:hover,
+body.dark-mode .feature-box:hover {
+    box-shadow: var(--shadow-hover) !important;
+}
+
+/* Override any hardcoded white backgrounds in nested divs of cards */
+body.dark-mode .premium-card > div[style*="background"],
+body.dark-mode .menu-card > div[style*="background"],
+body.dark-mode .plan-card > div[style*="background"],
+body.dark-mode .testimonial-card > div[style*="background"] {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+/* FAQ Details */
+body.dark-mode details {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode details summary {
+    color: var(--text-primary) !important;
+}
+
+/* Floating Badge */
+body.dark-mode .floating-badge {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .floating-badge > div[style*="background"] {
+    background-color: transparent !important;
+}
+
+/* Day Filter Tabs */
+body.dark-mode .day-tab {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .day-tab:hover {
+    border-color: var(--color-primary);
+}
+
+body.dark-mode .day-tab.active {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+}
+
+/* Metric Cards */
+body.dark-mode .metric-card {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Form Inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: var(--bg-primary) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Form Input placeholders */
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Icon Buttons (Auth pages etc) */
+body.dark-mode .icon-btn {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .icon-btn:hover {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
+}
+
+/* Social Buttons */
+body.dark-mode .social-btn {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .social-btn:hover {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+/* Manage Meals gradient background override */
+body.dark-mode #manage-meals {
+    background: var(--bg-secondary) !important;
+}
+body.dark-mode #manage-meals h2, 
+body.dark-mode #manage-meals p {
+    color: var(--text-primary) !important;
+}
+
+/* Secondary Button with inline white background override */
+body.dark-mode .btn-secondary[style*="background: white"],
+body.dark-mode .btn-secondary[style*="background: #fff"] {
+    background: var(--bg-card) !important;
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
 }

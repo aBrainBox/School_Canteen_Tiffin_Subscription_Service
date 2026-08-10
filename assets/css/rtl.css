@@ -20,3 +20,14 @@ body.rtl .container {
 body.rtl .navbar .nav-links {
     /* Reverse margins if applied */
 }
+
+/* Auth Page RTL fixes */
+body.rtl .password-wrapper input {
+    padding-right: 16px !important;
+    padding-left: 48px !important;
+}
+
+body.rtl .password-toggle {
+    right: auto !important;
+    left: 16px !important;
+}
